@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李柏緯的量化生活儀表板 | Agent 協作成效展示</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入 Chart.js 圖表庫 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 引入 Font Awesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- 左側側邊欄 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-robot"></i>
+                <h2>Agent Dashboard</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><i class="fa-solid fa-chart-line"></i> 概況總覽</li>
+                    <li><i class="fa-brands fa-github"></i> GitHub 統計</li>
+                    <li><i class="fa-solid fa-code"></i> LeetCode 進度</li>
+                    <li><i class="fa-solid fa-server"></i> 伺服器狀態</li>
+                </ul>
+            </nav>
+            <div class="status-indicator">
+                <span class="dot online"></span> 系統運行中
+            </div>
+        </aside>
+
+        <!-- 主要內容區 -->
+        <main class="main-content">
+            <header>
+                <h1>👋 嗨，柏緯！這是你的量化生活儀表板</h1>
+                <p class="subtitle">此儀表板由 AI Agent 協助開發，展示自動化數據整合能力。</p>
+            </header>
+
+            <!-- 數據卡片區 -->
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <div class="icon"><i class="fa-solid fa-fire"></i></div>
+                    <div class="info">
+                        <h3>LeetCode Solved</h3>
+                        <p class="number">52 <span class="trend up" style="font-size: 0.8rem;">(Easy: 41, Med: 11)</span></p>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="icon"><i class="fa-brands fa-github"></i></div>
+                    <div class="info">
+                        <h3>GitHub Repos</h3>
+                        <p class="number" id="github-repos">Loading...</p>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="icon"><i class="fa-solid fa-clock"></i></div>
+                    <div class="info">
+                        <h3>專注時數 (本週)</h3>
+                        <p class="number" id="focus-hours">Loading...</p>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="icon"><i class="fa-solid fa-microchip"></i></div>
+                    <div class="info">
+                        <h3>VPS 負載</h3>
+                        <p class="number" id="cpu-load">12%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 圖表區 -->
+            <div class="charts-grid">
+                <div class="card chart-container">
+                    <h3>💻 程式碼提交趨勢 (GitHub)</h3>
+                    <canvas id="githubChart"></canvas>
+                </div>
+                <div class="card chart-container">
+                    <h3>🧠 學習進度分配</h3>
+                    <canvas id="studyChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 近期活動列表 -->
+            <div class="card activity-log">
+                <h3>📝 Agent 協作日誌</h3>
+                <ul id="log-list">
+                    <li><span class="time">剛剛</span> <span class="tag update">更新</span> Agent 建立了儀表板原型。</li>
+                    <li><span class="time">10:30</span> <span class="tag deploy">部署</span> 家教網站 v1.0 上線。</li>
+                    <li><span class="time">09:15</span> <span class="tag fix">修正</span> 調整了網站背景樣式。</li>
+                    <li><span class="time">昨天</span> <span class="tag init">初始化</span> 專案啟動，設定開發環境。</li>
+                </ul>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
